@@ -1,0 +1,11 @@
+/home/BIB/Software/FastQC/${i}_chr21_T.fast.qz
+
+bowtie2 -x /home/BIB/Databases/HumanGenome_HG37/Chr21_ensembl/chr21_index ${i}_chr21_T.fast.qz -S ${i}.sam
+
+samtools view -S -b ${i}.sam -o ${i}_genome_aligned.bam
+
+samtools sort  ${i}_genome_aligned.bam -o ${i}_sorted.bam
+
+samtools index ${i}_sorted.bam
+
+/home/BIB/Software/stringtie-2.2.1.Linux_x86_64/stringtie ${i}_sorted.bam -G /home/BIB/Databases/HumanGenome_HG37/Chr21_ensembl/chr21.gtf -o ${i}_transcripts.gtf -A ${i}_gene_abund.tab -e -p 4
